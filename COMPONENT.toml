@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-wine"
+version = "0.1.0"
+category = "app-environment"
+description = "Wine compatibility wrapper management for SigmaOS"
