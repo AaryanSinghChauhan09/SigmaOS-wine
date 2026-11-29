@@ -6,8 +6,16 @@ Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma) modular ope
 
 ## Usage
 
-```bash
-sigmaos-wine --help
+```sh
+usage: sigmaos-wine <command> [args]
+commands:
+  add <name> <path> <win32|win64>
+  remove <name>
+  enable <name>
+  disable <name>
+  list
+  get <name>
+  env <name>                  print WINEPREFIX env for prefix
 ```
 
 ## Development
