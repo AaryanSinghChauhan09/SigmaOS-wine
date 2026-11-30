@@ -141,4 +141,56 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(WineError::PrefixNotFound(_))));
     }
+
+    #[test]
+    fn test_arch_string_roundtrip_aaa() {
+        // Arrange / Act / Assert
+        assert_eq!(WineArch::from_str("win32").unwrap(), WineArch::Win32);
+        assert_eq!(WineArch::from_str("win64").unwrap(), WineArch::Win64);
+        assert_eq!(WineArch::Win32.as_str(), "win32");
+        assert_eq!(WineArch::Win64.as_str(), "win64");
+    }
+
+    #[test]
+    fn test_disable_enable_prefix_aaa() {
+        // Arrange
+        let mut p = WinePrefix::new("gaming", PathBuf::from("/tmp/wine"), WineArch::Win64);
+        // Act
+        p.disable();
+        // Assert
+        assert!(!p.enabled);
+        // Act
+        p.enable();
+        // Assert
+        assert!(p.enabled);
+    }
+
+    #[test]
+    fn test_remove_nonexistent_prefix_aaa() {
+        // Arrange
+        let mut mgr = WineManager::new();
+        // Act / Assert
+        assert!(matches!(mgr.remove_prefix("ghost"), Err(WineError::PrefixNotFound(_))));
+    }
+
+    #[test]
+    fn test_add_empty_name_prefix_rejected_aaa() {
+        // Arrange
+        let mut mgr = WineManager::new();
+        let p = WinePrefix::new("", PathBuf::from("/tmp"), WineArch::Win64);
+        // Act / Assert
+        assert!(mgr.add_prefix(p).is_err());
+    }
+
+    #[test]
+    fn test_multiple_prefixes_listed_aaa() {
+        // Arrange
+        let mut mgr = WineManager::new();
+        mgr.add_prefix(WinePrefix::new("default", PathBuf::from("/a"), WineArch::Win64)).unwrap();
+        mgr.add_prefix(WinePrefix::new("work", PathBuf::from("/b"), WineArch::Win32)).unwrap();
+        // Act / Assert
+        assert_eq!(mgr.list_prefixes().len(), 2);
+        assert_eq!(mgr.get_prefix("work").unwrap().arch, WineArch::Win32);
+    }
+
 }
