@@ -3,8 +3,8 @@
 //! Backed by `sigmaos_wine::{WineArch, WineManager, WinePrefix}`.
 //! Prefixes persist as JSON under `$XDG_STATE_HOME/sigmaos/wine.json`.
 
-use sigmaos_wine::{WineArch, WineManager, WinePrefix};
 use serde::{Deserialize, Serialize};
+use sigmaos_wine::{WineArch, WineManager, WinePrefix};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -19,7 +19,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -80,7 +82,9 @@ fn main() {
                     return Err("usage: sigmaos-wine add <name> <path> <win32|win64>".into());
                 }
                 let p = WinePrefix::new(&args[1], PathBuf::from(&args[2]), parse_arch(&args[3])?);
-                manager(&state).add_prefix(p.clone()).map_err(|e| e.to_string())?;
+                manager(&state)
+                    .add_prefix(p.clone())
+                    .map_err(|e| e.to_string())?;
                 state.prefixes.retain(|x| x.name != p.name);
                 state.prefixes.push(p);
                 save(&state)?;
@@ -90,7 +94,9 @@ fn main() {
                 if args.len() != 2 {
                     return Err("usage: sigmaos-wine remove <name>".into());
                 }
-                manager(&state).remove_prefix(&args[1]).map_err(|e| e.to_string())?;
+                manager(&state)
+                    .remove_prefix(&args[1])
+                    .map_err(|e| e.to_string())?;
                 state.prefixes.retain(|p| p.name != args[1]);
                 save(&state)?;
                 println!("prefix '{}' removed", args[1]);
@@ -99,16 +105,28 @@ fn main() {
                 if args.len() != 2 {
                     return Err(format!("usage: sigmaos-wine {} <name>", args[0])).into();
                 }
-                let p = state.prefixes.iter_mut().find(|p| p.name == args[1])
+                let p = state
+                    .prefixes
+                    .iter_mut()
+                    .find(|p| p.name == args[1])
                     .ok_or_else(|| format!("prefix '{}' not found", args[1]))?;
-                if args[0] == "enable" { p.enable(); } else { p.disable(); }
+                if args[0] == "enable" {
+                    p.enable();
+                } else {
+                    p.disable();
+                }
                 save(&state)?;
                 println!("prefix '{}' {}", args[1], args[0]);
             }
             "list" => {
                 for p in manager(&state).list_prefixes() {
-                    println!("{} {} {} {}", p.name, p.path.display(), p.arch.as_str(),
-                        if p.enabled { "enabled" } else { "disabled" });
+                    println!(
+                        "{} {} {} {}",
+                        p.name,
+                        p.path.display(),
+                        p.arch.as_str(),
+                        if p.enabled { "enabled" } else { "disabled" }
+                    );
                 }
             }
             "get" => {

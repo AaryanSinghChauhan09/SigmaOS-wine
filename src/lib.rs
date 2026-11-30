@@ -1,9 +1,9 @@
 #![forbid(unsafe_code)]
 //! SigmaOS Wine integration: manage Wine prefixes and application launches.
 
+use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use thiserror::Error;
-use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Error)]
 pub enum WineError {
@@ -47,11 +47,20 @@ pub struct WinePrefix {
 
 impl WinePrefix {
     pub fn new(name: &str, path: PathBuf, arch: WineArch) -> Self {
-        Self { name: name.to_string(), path, arch, enabled: true }
+        Self {
+            name: name.to_string(),
+            path,
+            arch,
+            enabled: true,
+        }
     }
 
-    pub fn disable(&mut self) { self.enabled = false; }
-    pub fn enable(&mut self) { self.enabled = true; }
+    pub fn disable(&mut self) {
+        self.enabled = false;
+    }
+    pub fn enable(&mut self) {
+        self.enabled = true;
+    }
 
     pub fn validate(&self) -> Result<(), WineError> {
         if self.name.is_empty() {
@@ -66,7 +75,11 @@ pub struct WineManager {
 }
 
 impl WineManager {
-    pub fn new() -> Self { Self { prefixes: Vec::new() } }
+    pub fn new() -> Self {
+        Self {
+            prefixes: Vec::new(),
+        }
+    }
 
     pub fn add_prefix(&mut self, prefix: WinePrefix) -> Result<(), WineError> {
         prefix.validate()?;
@@ -75,21 +88,30 @@ impl WineManager {
     }
 
     pub fn get_prefix(&self, name: &str) -> Result<&WinePrefix, WineError> {
-        self.prefixes.iter().find(|p| p.name == name)
+        self.prefixes
+            .iter()
+            .find(|p| p.name == name)
             .ok_or_else(|| WineError::PrefixNotFound(name.to_string()))
     }
 
-    pub fn list_prefixes(&self) -> &[WinePrefix] { &self.prefixes }
+    pub fn list_prefixes(&self) -> &[WinePrefix] {
+        &self.prefixes
+    }
 
     pub fn remove_prefix(&mut self, name: &str) -> Result<WinePrefix, WineError> {
-        let pos = self.prefixes.iter().position(|p| p.name == name)
+        let pos = self
+            .prefixes
+            .iter()
+            .position(|p| p.name == name)
             .ok_or_else(|| WineError::PrefixNotFound(name.to_string()))?;
         Ok(self.prefixes.remove(pos))
     }
 }
 
 impl Default for WineManager {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]
@@ -100,7 +122,11 @@ mod tests {
     fn test_add_and_get_prefix_aaa() {
         // Arrange
         let mut mgr = WineManager::new();
-        let prefix = WinePrefix::new("default", PathBuf::from("/home/user/.wine"), WineArch::Win64);
+        let prefix = WinePrefix::new(
+            "default",
+            PathBuf::from("/home/user/.wine"),
+            WineArch::Win64,
+        );
         // Act
         mgr.add_prefix(prefix).unwrap();
         let retrieved = mgr.get_prefix("default").unwrap();
@@ -114,7 +140,12 @@ mod tests {
     fn test_remove_prefix_aaa() {
         // Arrange
         let mut mgr = WineManager::new();
-        mgr.add_prefix(WinePrefix::new("gaming", PathBuf::from("/home/.wine-gaming"), WineArch::Win32)).unwrap();
+        mgr.add_prefix(WinePrefix::new(
+            "gaming",
+            PathBuf::from("/home/.wine-gaming"),
+            WineArch::Win32,
+        ))
+        .unwrap();
         // Act
         let removed = mgr.remove_prefix("gaming").unwrap();
         // Assert
@@ -170,7 +201,10 @@ mod tests {
         // Arrange
         let mut mgr = WineManager::new();
         // Act / Assert
-        assert!(matches!(mgr.remove_prefix("ghost"), Err(WineError::PrefixNotFound(_))));
+        assert!(matches!(
+            mgr.remove_prefix("ghost"),
+            Err(WineError::PrefixNotFound(_))
+        ));
     }
 
     #[test]
@@ -186,11 +220,20 @@ mod tests {
     fn test_multiple_prefixes_listed_aaa() {
         // Arrange
         let mut mgr = WineManager::new();
-        mgr.add_prefix(WinePrefix::new("default", PathBuf::from("/a"), WineArch::Win64)).unwrap();
-        mgr.add_prefix(WinePrefix::new("work", PathBuf::from("/b"), WineArch::Win32)).unwrap();
+        mgr.add_prefix(WinePrefix::new(
+            "default",
+            PathBuf::from("/a"),
+            WineArch::Win64,
+        ))
+        .unwrap();
+        mgr.add_prefix(WinePrefix::new(
+            "work",
+            PathBuf::from("/b"),
+            WineArch::Win32,
+        ))
+        .unwrap();
         // Act / Assert
         assert_eq!(mgr.list_prefixes().len(), 2);
         assert_eq!(mgr.get_prefix("work").unwrap().arch, WineArch::Win32);
     }
-
 }
