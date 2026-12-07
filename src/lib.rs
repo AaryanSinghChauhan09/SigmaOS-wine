@@ -28,7 +28,12 @@ impl WineArch {
             WineArch::Win64 => "win64",
         }
     }
-    pub fn from_str(s: &str) -> Result<Self, WineError> {
+}
+
+impl std::str::FromStr for WineArch {
+    type Err = WineError;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "win32" => Ok(WineArch::Win32),
             "win64" => Ok(WineArch::Win64),
@@ -117,6 +122,7 @@ impl Default for WineManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::str::FromStr;
 
     #[test]
     fn test_add_and_get_prefix_aaa() {
