@@ -103,7 +103,7 @@ fn main() {
             }
             "enable" | "disable" => {
                 if args.len() != 2 {
-                    return Err(format!("usage: sigmaos-wine {} <name>", args[0])).into();
+                    return Err(format!("usage: sigmaos-wine {} <name>", args[0]));
                 }
                 let p = state
                     .prefixes
