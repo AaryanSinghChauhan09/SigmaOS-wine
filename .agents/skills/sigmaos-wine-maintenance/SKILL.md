@@ -1,6 +1,6 @@
 ---
 name: sigmaos-wine-maintenance
-description: Maintain SigmaOS-wine (system): Wine compatibility wrapper management for SigmaOS
+description: "Maintain SigmaOS-wine (system): Wine compatibility wrapper management for SigmaOS"
 ---
 
 # SigmaOS-wine Maintenance & Parity Skill
