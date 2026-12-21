@@ -37,4 +37,4 @@ Related SigmaOS **app-environment** repositories:
 - [SigmaOS-lutris](https://github.com/AaryanSinghChauhan09/SigmaOS-lutris) — Lutris game launcher management for SigmaOS
 - [SigmaOS-proton](https://github.com/AaryanSinghChauhan09/SigmaOS-proton) — Proton/Steam Play integration for SigmaOS
 - [SigmaOS-raven](https://github.com/AaryanSinghChauhan09/SigmaOS-raven) — Raven sandboxed application environment for SigmaOS
-- [SigmaOS-virtualbox](https://github.com/AaryanSinghChauhan09/SigmaOS-virtualbox) — VirtualBox VM lifecycle management for SigmaOS
+- [SigmaOS-virtualbox](https://github.com/AaryanSinghChauhan09/SigmaOS-virtualization) — VirtualBox VM lifecycle management for SigmaOS
