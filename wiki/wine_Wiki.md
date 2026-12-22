@@ -6,7 +6,7 @@ Wine compatibility wrapper management for SigmaOS
 
 SigmaOS-wine is a SigmaOS component. **Category:** app-environment
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-wine`
 
 **Depends on:** (none)
 

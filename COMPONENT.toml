@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "app-environment"
 description = "Wine compatibility wrapper management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-wine"]
+depends_on = []
+
 [maturity]
 status = "implemented"
